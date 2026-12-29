@@ -330,7 +330,7 @@ REGISTER_RVV_UNARY_OP(asinh, float, asinh_float32)
         auto vi = __riscv_vfcvt_x_f_v_i32m##lmul(v, vl);                       \
         auto vf = __riscv_vfcvt_f_x_v_f32m##lmul(vi, vl);                      \
         auto mask = __riscv_vmflt_vv_f32m##lmul##_b##mlen(vf, v, vl);          \
-        vf = __riscv_vfadd_vf_f32m##lmul##_m(mask, vf, 1.f, vl);               \
+        vf = __riscv_vfadd_vf_f32m##lmul##_mu(mask, vf, vf, 1.f, vl);               \
         return vf;                                                             \
     }
 
@@ -432,7 +432,7 @@ REGISTER_RVV_UNARY_OP(exp, float, exp_float32)
         auto vi = __riscv_vfcvt_x_f_v_i32m##lmul(v, vl);                       \
         auto vf = __riscv_vfcvt_f_x_v_f32m##lmul(vi, vl);                      \
         auto mask = __riscv_vmfgt_vv_f32m##lmul##_b##mlen(vf, v, vl);          \
-        vf = __riscv_vfsub_vf_f32m##lmul##_m(mask, vf, 1.f, vl);               \
+        vf = __riscv_vfsub_vf_f32m##lmul##_mu(mask, vf, vf, 1.f, vl);               \
         return vf;                                                             \
     }
 REGISTER_RVV_KERNEL(FLOOR_FLOAT32)
@@ -887,7 +887,7 @@ REGISTER_RVV_BINARY_OP(pow, float, pow_float32)
         auto mask1 = __riscv_vmsne_vx_i32m##lmul##_b##mlen(remainder, 0, vl);  \
         auto mask2 = __riscv_vmslt_vx_i32m##lmul##_b##mlen(tmp, 0, vl);        \
         mask1 = __riscv_vmand_mm_b##mlen(mask1, mask2, vl);                    \
-        remainder = __riscv_vadd_vv_i32m##lmul##_m(mask1, remainder, v2, vl);  \
+        remainder = __riscv_vadd_vv_i32m##lmul##_mu(mask1, remainder, remainder, v2, vl);  \
         return remainder;                                                      \
     }                                                                          \
                                                                                \
@@ -898,7 +898,7 @@ REGISTER_RVV_BINARY_OP(pow, float, pow_float32)
         auto mask1 = __riscv_vmsne_vx_i32m##lmul##_b##mlen(remainder, 0, vl);  \
         auto mask2 = __riscv_vmslt_vx_i32m##lmul##_b##mlen(tmp, 0, vl);        \
         mask1 = __riscv_vmand_mm_b##mlen(mask1, mask2, vl);                    \
-        remainder = __riscv_vadd_vx_i32m##lmul##_m(mask1, remainder, s, vl);   \
+        remainder = __riscv_vadd_vx_i32m##lmul##_mu(mask1, remainder, remainder, s, vl);   \
         return remainder;                                                      \
     }                                                                          \
                                                                                \
@@ -910,7 +910,7 @@ REGISTER_RVV_BINARY_OP(pow, float, pow_float32)
         auto mask1 = __riscv_vmsne_vx_i32m##lmul##_b##mlen(remainder, 0, vl);  \
         auto mask2 = __riscv_vmslt_vx_i32m##lmul##_b##mlen(tmp, 0, vl);        \
         mask1 = __riscv_vmand_mm_b##mlen(mask1, mask2, vl);                    \
-        remainder = __riscv_vadd_vv_i32m##lmul##_m(mask1, remainder, v2, vl);  \
+        remainder = __riscv_vadd_vv_i32m##lmul##_mu(mask1, remainder, remainder, v2, vl);  \
         return remainder;                                                      \
     }
 
